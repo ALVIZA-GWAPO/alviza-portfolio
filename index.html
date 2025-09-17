@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Sidebar / Header -->
+  <aside class="sidebar">
+    <a href="#home">
+      <img src="images/logo.png" alt="Logo" class="logo">
+
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="section hero">
+      <div class="hero-text">
+        <h1>Hello, I'm <span>Rey Vincent Alviza</span></h1>
+        <h3>Aspiring Web Developer | Designer | Student</h3>
+        <a href="#projects" class="btn">See My Work</a>
+      </div>
+      <div class="hero-img">
+        <img src="images/profile.png" alt="Profile">
+      </div>
+    </section>
+
+    <section id="about" class="section">
+  <h2>About Me</h2>
+  <p class="about-text">
+    I’m a passionate student in Dona Carmen Denia National HighSchool, and I'm very helpful towards my classmates and friends.
+  </p>
+</section>
+
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+  <h2>My Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card" onclick="openProject('images/project1.png')">
+      <img src="images/project1.png" alt="Project 1">
+      <h3>Project 1</h3>
+    </div>
+    <div class="project-card" onclick="openProject('images/project2.png')">
+      <img src="images/project2.png" alt="Project 2">
+      <h3>Project 2</h3>
+    </div>
+    <div class="project-card" onclick="openProject('images/project3.png')">
+      <img src="images/project3.png" alt="Project 3">
+      <h3>Project 3</h3>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <h2>Contact Me</h2>
+      <p>
+        📧 Email me at:  
+        <a href="mailto:youremail@gmail.com" class="btn">Alviza.reyvincent@gmail.com</a>
+      </p>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Modal for projects -->
+  <div id="projectModal" class="modal">
+    <span class="close" onclick="closeProject()">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
