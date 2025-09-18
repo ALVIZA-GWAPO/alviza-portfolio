@@ -1,33 +1,44 @@
-// Smooth scroll for nav links
-document.querySelectorAll('.sidebar a').forEach(link => {
+// ✅ Smooth scroll for nav links
+document.querySelectorAll('.sidebar a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
     e.preventDefault();
-    document.querySelector(link.getAttribute('href')).scrollIntoView({
-      behavior: 'smooth'
-    });
+    const targetId = link.getAttribute('href');
+    const target = document.querySelector(targetId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 });
 
-// Scroll reveal for sections
+// ✅ Reveal sections + animate skills
 const sections = document.querySelectorAll('.section');
-const observer = new IntersectionObserver(entries => {
+
+const sectionObserver = new IntersectionObserver((entries, obs) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('show');
+
+      // 🎯 animate skill bars
+      if (entry.target.id === 'skills') {
+        entry.target.querySelectorAll('.skill-bar span').forEach(bar => {
+          const targetWidth = bar.dataset.width; // use data-width attribute
+          bar.style.width = targetWidth;
+        });
+      }
+
+      obs.unobserve(entry.target);
     }
   });
 }, { threshold: 0.2 });
 
-sections.forEach(section => {
-  observer.observe(section);
-});
-// Open project modal
+sections.forEach(section => sectionObserver.observe(section));
+
+// ✅ Modal open/close for projects
 function openProject(imgSrc) {
-  document.getElementById("projectModal").style.display = "block";
+  document.getElementById("projectModal").style.display = "flex";
   document.getElementById("modalImg").src = imgSrc;
 }
 
-// Close project modal
 function closeProject() {
   document.getElementById("projectModal").style.display = "none";
 }
